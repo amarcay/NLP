@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Origines & Étymologie</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ── HERO ────────────────────────────────────────────────── -->
+  <section class="hero-section">
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Top: centred copy -->
+    <div class="hero-copy">
+      <h1 class="hero-title">
+        Chaque nom<br />
+        <em>raconte une histoire.</em><br />
+        <span class="hero-title-sub">Découvrez la vôtre.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Explorez l'étymologie, les origines géographiques et l'histoire de
+        votre nom de famille et de votre prénom en quelques secondes.
+      </p>
+
+      <a href="#search" class="hero-cta">
+        Chercher mes origines <span class="cta-arrow">↓</span>
+      </a>
+
+      <!-- Bottom: visual band with globe + floating cards -->
+      <div class="hero-visual" aria-hidden="true">
+        <canvas id="globe" width="200" height="200"></canvas>
+
+        <div class="float-card fc-1">
+          <div class="fc-name">Martin</div>
+          <div class="fc-origin">Du latin <em>Martinus</em>, dieu de la guerre</div>
+          <div class="fc-tag">Nom de famille</div>
+        </div>
+
+        <div class="float-card fc-2">
+          <div class="fc-name">Marie</div>
+          <div class="fc-origin">De l'hébreu <em>Myriam</em>, bien-aimée</div>
+          <div class="fc-tag">Prénom</div>
+        </div>
+
+        <div class="float-card fc-3">
+          <div class="fc-name">Dupont</div>
+          <div class="fc-origin">Habitant <em>du pont</em>, origine toponymique</div>
+          <div class="fc-tag">Toponymie</div>
+        </div>
+
+        <div class="float-card fc-4">
+          <div class="fc-name">Jean</div>
+          <div class="fc-origin">Du grec <em>Iōannēs</em>, Dieu est miséricordieux</div>
+          <div class="fc-tag">Prénom</div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+      </div>
+  </section>
+
+  <!-- ── SEARCH ──────────────────────────────────────────────── -->
+  <section id="search" class="search-section">
+    <div class="search-wrap">
+      <h2 class="search-heading">Entrez votre nom et prénom</h2>
+      <p class="search-sub">L'un ou l'autre suffit.</p>
+
+      <div class="search-card">
+        <div class="fields">
+          <div class="field">
+            <label for="nom">Nom de famille</label>
+            <input id="nom" type="text" placeholder="ex : Martin, Dupont…" autocomplete="off" />
+          </div>
+          <div class="field-sep">et / ou</div>
+          <div class="field">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" type="text" placeholder="ex : Marie, Jean…" autocomplete="off" />
+          </div>
+        </div>
+        <button id="search-btn" onclick="search()">
+          <span class="btn-text">Rechercher</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESULTS ─────────────────────────────────────────────── -->
+  <section id="results" class="results hidden">
+    <div class="results-wrap">
+      <div id="cards" class="cards"></div>
+      <div id="synthesis-wrap" class="synthesis-wrap hidden">
+        <h2 class="synthesis-title">Synthèse</h2>
+        <div id="synthesis" class="synthesis-text"></div>
+        <span id="cursor" class="cursor hidden">▍</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="error-msg" class="error-msg hidden"></div>
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <span>Recherche en cours…</span>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+
+      <!-- Colonne 1 : Marque -->
+      <div class="footer-brand">
+        <div class="footer-logo">Origines <span class="footer-accent">&amp;</span> Étymologie</div>
+        <p class="footer-tagline">Explorez l'histoire cachée de votre identité grâce à l'étymologie et à la généalogie.
+        </p>
+      </div>
+
+      <!-- Colonne 2 : À propos -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">À propos</h4>
+        <ul class="footer-links">
+          <li>Projet NLP</li>
+          <li>Données : jeantosi/nom.com, nomdefamille.com, originenom.com</li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Technologie -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Technologie</h4>
+        <ul class="footer-links">
+          <li>FastAPI · ChromaDB</li>
+          <li>Sentence Transformers</li>
+          <li>GPT-3.5 (OpenAI)</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Barre basse -->
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">
+        <span class="disclaimer-icon">⚠</span>
+        Les contenus enrichis par IA peuvent contenir des inexactitudes — à titre indicatif uniquement.
+      </p>
+      <p class="footer-copy">© 2026 Origines &amp; Étymologie</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
