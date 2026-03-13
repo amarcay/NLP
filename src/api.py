@@ -3,7 +3,7 @@ Backend FastAPI — Origines & Étymologie
 
 Endpoints :
   POST /api/search  → retrieval agentic + enrichissement → JSON
-  POST /api/stream  → génération OpenAI en SSE streaming
+  POST /api/stream  → génération Ollama en SSE streaming
 
 Lancer :
   uv run uvicorn src.api:app --reload --port 8000
@@ -11,7 +11,6 @@ Lancer :
 
 import asyncio
 import json
-import os
 import sys
 from pathlib import Path
 from typing import Iterator
@@ -34,7 +33,8 @@ from src.rag.retriever import NomRetriever, PrenomRetriever
 # Config
 # ---------------------------------------------------------------------------
 
-MODEL = "gpt-4o-mini"
+MODEL = "llama3.2:3b"
+OLLAMA_BASE_URL = "http://localhost:11434/v1"
 
 SYSTEM_PROMPT = (
     "Tu es un expert en généalogie, étymologie et onomastique française. "
@@ -94,7 +94,7 @@ def get_retrievers() -> tuple[NomRetriever, PrenomRetriever]:
 def get_client() -> OpenAI:
     global _client
     if _client is None:
-        _client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        _client = OpenAI(base_url=OLLAMA_BASE_URL, api_key="ollama")
     return _client
 
 

@@ -16,10 +16,10 @@ Pipeline hybride de détection de variantes (noms de famille & prénoms)
          Ex : "lefebvre" / "lefeuvre" → même code LFFR
          Garde-fou : bucket trop grand ignoré pour éviter les faux positifs.
 
-  4. LLM Judge (optionnel, Mistral)
+  4. LLM Judge (optionnel, Ollama llama3.2:3b)
        → pour les paires phonétiquement proches mais Levenshtein dans la
          "zone grise" [LEVE_DIRECT, LEVE_LLM_MAX].
-         Désactivé par défaut (coûts API).
+         Désactivé par défaut.
 
 Usage :
     from src.pretraitement.variant_grouper import build_variant_groups
@@ -127,7 +127,7 @@ _JUDGE_SYSTEM = (
     "{\"variantes\": false, \"raison\": \"...\"}."
 )
 
-_LLM_JUDGE_MODEL = "gpt-4o-mini"
+_LLM_JUDGE_MODEL = "llama3.2:3b"
 
 
 def llm_judge(type_: str, a: str, b: str, client) -> bool:
@@ -176,8 +176,8 @@ def build_variant_groups(
         entries       : liste de dicts {name: str, origins: [str]}
         origins_data  : dict {origin_id: texte}
         type_         : "nom de famille" ou "prénom" (pour le LLM Judge)
-        use_llm_judge : activer la couche 4 (appels API Mistral)
-        mistral_client: instance Mistral (requis si use_llm_judge=True)
+        use_llm_judge : activer la couche 4 (appels Ollama)
+        mistral_client: instance OpenAI pointant sur Ollama (requis si use_llm_judge=True)
         verbose       : afficher les statistiques par couche
 
     Returns:
